@@ -49,6 +49,11 @@ Read every per-item result. For share links, the default follows the sharer and 
 detached editable copy. An `updated` outcome means an existing repository-backed skill was
 refreshed. Give the user the returned `url`, especially when names repeat.
 
+A call to `add_skills` is not a replay: the same share link sent again adds a second skill. When a
+call's answer is lost, retry it with the same `idempotency_key` it was first sent with. Each item
+that already landed under that key answers what it answered then and adds nothing twice, and the
+items that had not landed run. Send a new key for a new batch.
+
 ## Links and sharing
 
 Every entry's `url` opens the skill for the user. While the user shares a skill, it also
