@@ -22,8 +22,12 @@ whether it shows the bundled skill to subagents.
 - `add_skills` imports repository or share links, and `remove_skills` removes skills by stable
   ID.
 
-The server also offers every skill as a resource, which a host can show as a file to attach, and
-as a prompt, which a host can show as a slash command. Both are for a person to pick by hand.
+The server also serves every skill through the MCP skills extension, so a host that supports it
+lists your skills beside its own and loads them the same way. Claude Code does, from version
+2.1.331, in an interactive session signed in with a Claude subscription, and names them
+`plugin_remoteskill_skills:<skill>`. The bundled skill then tells the agent to use those and skip
+`list_skills`. Every skill is also a resource, which a host can show as a file to attach, and a
+prompt, which a host can show as a slash command, for a person to pick by hand.
 
 These operations describe the current public tool surface. Agents should use the MCP server's
 live tool list as the authority rather than relying on a fixed count. Skills carrying
@@ -83,9 +87,15 @@ claude plugin update remoteskill@remoteskill
 ```
 
 Start a new session after the package update so the host can rediscover its manifests, tools, and
-skills. Hosted RemoteSkill library changes are live on the next MCP read, but content already read
-into an existing conversation can remain stale. Refresh the catalog and re-read changed skills
-after a library update.
+skills. A change to your RemoteSkill library reaches a host within five minutes, which is how long
+the server tells hosts they may keep what they read, but content already read into an existing
+conversation can remain stale. Refresh the catalog and re-read changed skills after a library
+update.
+
+Updating from a version before 6.0.0 renames the plugin's server in Claude Code from
+`plugin:remoteskill:remoteskill` to `plugin:remoteskill:skills`, and its tools from
+`mcp__plugin_remoteskill_remoteskill__*` to `mcp__plugin_remoteskill_skills__*`. Update any
+permission rule that names the old tools, and sign in again from `/mcp` if Claude Code asks.
 
 This repository is generated from RemoteSkill's own source, so a change made here directly does not
 last. To suggest one, write to contact@remoteskill.md.

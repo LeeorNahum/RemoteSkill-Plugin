@@ -29,6 +29,14 @@ file), which is what reading it costs.
 - `delete_skill_file` removes one bundled file. It cannot remove `SKILL.md`.
 - Writing `SKILL.md` can rename a skill. Continue with the name and identity returned by the
   write result.
+- A new `SKILL.md` opens with a `---` frontmatter block on its first line. `name` is 1 to 64
+  lowercase letters, numbers, and single hyphens. `description` is 1 to 1,024 characters saying
+  what the skill does and when to use it, in the words a request would use, because it is all an
+  agent reads when deciding whether to load the skill. `metadata`, if present, gives every key a
+  text value, so a version is quoted (`version: "1.0"`), and `compatibility`, if present, is text
+  of 1 to 500 characters.
+- A skill holds at most 512 files, `SKILL.md` included, and 16 MiB across them. A write past
+  either limit is refused.
 - Editing a skill that carries `shareUrl` changes it at once for everyone who follows it.
 
 ## Importing links
