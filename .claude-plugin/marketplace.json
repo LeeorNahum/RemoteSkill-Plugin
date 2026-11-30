@@ -10,7 +10,7 @@
       "name": "remoteskill",
       "displayName": "RemoteSkill",
       "source": "./",
-      "version": "6.1.0-local.558635e8eb62",
+      "version": "6.1.1-local.a6d6950c981c",
       "description": "Your RemoteSkill library in this agent, in any project. It loads your skill list at the start of a chat and reads the skills that apply.",
       "author": {
         "name": "Leeor Nahum",

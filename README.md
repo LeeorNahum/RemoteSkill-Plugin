@@ -7,8 +7,10 @@ Connects an agent to your global [RemoteSkill](http://localhost:3000) library th
 [Agent Plugins 1.0.0](https://agent-plugins.org) manifests (`plugin.json`, `mcp.json`) and a
 Claude Code adapter (`.claude-plugin/`, `.mcp.json`). Compatible hosts expose its bundled Agent
 Skill from the plugin installation, independently of the current project directory. That skill's
-description repeats the instruction the server's own instructions open with: call `list_skills` before
-the first reply, then `read_skill` for each skill that applies. The plugin runs no hooks and holds
+description repeats the instruction the server's own instructions open with: before the first
+reply, load the skills that apply, from the agent's skill list when the host already put them
+there, and otherwise with `list_skills` once a conversation and then `read_skill` for each one
+that applies. The plugin runs no hooks and holds
 none of your library, so every list and read comes from the server at that moment. No
 instruction can guarantee that an agent follows every matching skill, and each host controls
 whether it shows the bundled skill to subagents.
@@ -25,9 +27,9 @@ whether it shows the bundled skill to subagents.
 The server also serves every skill through the MCP skills extension, so a host that supports it
 lists your skills beside its own and loads them the same way. Claude Code does, from version
 2.1.331, in an interactive session signed in with a Claude subscription, and names them
-`plugin_remoteskill_skills:<skill>`. The bundled skill then tells the agent to use those and skip
-`list_skills`. Every skill is also a resource, which a host can show as a file to attach, and a
-prompt, which a host can show as a slash command, for a person to pick by hand.
+`plugin_remoteskill_remoteskill:<skill>`. The bundled skill then tells the agent to use those and
+skip `list_skills`. Every skill is also a resource, which a host can show as a file to attach, and
+a prompt, which a host can show as a slash command, for a person to pick by hand.
 
 These operations describe the current public tool surface. Agents should use the MCP server's
 live tool list as the authority rather than relying on a fixed count. Skills carrying
@@ -92,10 +94,10 @@ the server tells hosts they may keep what they read, but content already read in
 conversation can remain stale. Refresh the catalog and re-read changed skills after a library
 update.
 
-Updating from a version before 6.0.0 renames the plugin's server in Claude Code from
-`plugin:remoteskill:remoteskill` to `plugin:remoteskill:skills`, and its tools from
-`mcp__plugin_remoteskill_remoteskill__*` to `mcp__plugin_remoteskill_skills__*`. Update any
-permission rule that names the old tools, and sign in again from `/mcp` if Claude Code asks.
+Versions 6.0.0 and 6.1.0 named the plugin's server `skills`, and 6.1.1 names it `remoteskill`,
+as every other version does. If you updated to 6.0.0 or 6.1.0, change any permission rule or hook
+matcher that names `mcp__plugin_remoteskill_skills__*` to `mcp__plugin_remoteskill_remoteskill__*`,
+and sign in again from `/mcp` if Claude Code asks.
 
 This repository is generated from RemoteSkill's own source, so a change made here directly does not
 last. To suggest one, write to contact@remoteskill.md.

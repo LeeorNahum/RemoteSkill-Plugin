@@ -3,20 +3,20 @@ name: "remoteskill"
 description: "Use this user's RemoteSkill skills before your first reply, even a short one. If they are in your skill list, load those that apply. If not, call list_skills, then read_skill for each that applies. Skipping this is an error, since some skills apply to every reply. Call list_skills once per conversation and again after context compaction, never on every turn."
 metadata:
   author: "Leeor Nahum"
-  version: "6.1.0-local.558635e8eb62"
+  version: "6.1.1-local.a6d6950c981c"
 ---
 
 # RemoteSkill
 
-The user's global Agent Skills live in their RemoteSkill library. The plugin's `skills` MCP
+The user's global Agent Skills live in their RemoteSkill library. The plugin's `remoteskill` MCP
 server provides the catalog independently of the current directory.
 
 ## Catalog First
 
 - Some hosts load the library's skills natively and list each one in your skill list,
-  under the server's prefix, such as `plugin_remoteskill_skills:<skill>`. When they are there,
-  they are the catalog: load each one that applies the way you load any skill, and do not call
-  `list_skills`.
+  under the server's prefix, such as `plugin_remoteskill_remoteskill:<skill>`. When they are
+  there, they are the catalog: load each one that applies the way you load any skill, and do not
+  call `list_skills`.
 - Otherwise, before the first answer or task action in a session, call `list_skills` when no
   RemoteSkill catalog is already in context. Call it once per conversation, never on every turn.
   After context compaction, treat the catalog as absent unless the compacted context clearly
