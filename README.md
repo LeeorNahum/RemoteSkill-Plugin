@@ -94,11 +94,6 @@ the server tells hosts they may keep what they read, but content already read in
 conversation can remain stale. Refresh the catalog and re-read changed skills after a library
 update.
 
-Versions 6.0.0 and 6.1.0 named the plugin's server `skills`, and 6.1.1 names it `remoteskill`,
-as every other version does. If you updated to 6.0.0 or 6.1.0, change any permission rule or hook
-matcher that names `mcp__plugin_remoteskill_skills__*` to `mcp__plugin_remoteskill_remoteskill__*`,
-and sign in again from `/mcp` if Claude Code asks.
-
 This repository is generated from RemoteSkill's own source, so a change made here directly does not
 last. To suggest one, write to contact@remoteskill.md.
 
