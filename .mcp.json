@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "skills": {
+    "remoteskill": {
       "type": "http",
       "url": "https://preview.mcp.remoteskill.md/mcp"
     }
