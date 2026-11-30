@@ -1,21 +1,26 @@
 ---
 name: "remoteskill"
-description: "Before the first reply in a session, call the RemoteSkill MCP server's list_skills tool, then read_skill for each skill whose description applies. Skipping this for a short message is an error. The user requires it on every turn, since some preferences apply to every reply."
+description: "Use this user's RemoteSkill skills before your first reply, even a short one. If they are in your skill list, load those that apply. If not, call list_skills, then read_skill for each that applies. Skipping this is an error, since some skills apply to every reply. Call list_skills once per conversation and again after context compaction, never on every turn."
 metadata:
   author: "Leeor Nahum"
-  version: "5.0.2-local.ace8e0100ab9"
+  version: "6.0.0-local.bbbcb400865b"
 ---
 
 # RemoteSkill
 
-The user's global Agent Skills live in their RemoteSkill library. The connected
-`remoteskill` MCP server provides the catalog independently of the current directory.
+The user's global Agent Skills live in their RemoteSkill library. The plugin's `skills` MCP
+server provides the catalog independently of the current directory.
 
 ## Catalog First
 
-- Before the first answer or task action in a session, call `list_skills` when no RemoteSkill
-  catalog is already in context. After context compaction, treat the catalog as absent unless
-  the compacted context clearly preserves it.
+- Some hosts load the library's skills natively and list each one in your skill list,
+  under the server's prefix, such as `plugin_remoteskill_skills:<skill>`. When they are there,
+  they are the catalog: load each one that applies the way you load any skill, and do not call
+  `list_skills`.
+- Otherwise, before the first answer or task action in a session, call `list_skills` when no
+  RemoteSkill catalog is already in context. Call it once per conversation, never on every turn.
+  After context compaction, treat the catalog as absent unless the compacted context clearly
+  preserves it.
 - Before every response, inspect the catalog descriptions. Apply every skill whose description
   says it always applies. A skill that says it applies whenever visible or available applies here
   because it is in this catalog. Unconditional instructions apply even to a trivial or unrelated

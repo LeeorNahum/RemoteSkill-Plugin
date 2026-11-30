@@ -5,7 +5,7 @@ description: "Connect this plugin's RemoteSkill MCP server. Use when the server 
 
 # Connecting RemoteSkill
 
-The plugin declares one remote MCP server, `remoteskill`, at
+The plugin declares one remote MCP server, `skills`, at
 `http://localhost:3003/mcp`. It needs no API key, custom header, environment variable, or
 project-local file.
 
@@ -16,7 +16,7 @@ not force another sign-in. If the host reports that the server needs authenticat
 host's MCP authentication flow. Hosts may expose an authentication action, open a browser flow,
 or ask for a callback URL. Follow the interface the host actually provides.
 
-In Claude Code, open `/mcp`, select `plugin:remoteskill:remoteskill`, and choose
+In Claude Code, open `/mcp`, select `plugin:remoteskill:skills`, and choose
 **Authenticate**. The user completes the browser sign-in. If a remote environment cannot receive
 the localhost callback, use the completion action offered by the host and provide the full
 callback URL only when it asks for it.
@@ -45,6 +45,14 @@ Confirm the connection with a real `list_skills` call in a fresh session. A stan
 `claude mcp get` health probe can negotiate a different revision from an actual session.
 If the session call succeeds, a failing standalone probe does not justify another sign-in.
 
-The plugin runs no hooks. The bundled skill's description tells Claude to call `list_skills`
-before its first reply and to read each skill that applies. If the server is disconnected or
-authentication is unavailable, those calls cannot succeed until the connection is restored.
+The plugin runs no hooks. The bundled skill's description tells Claude to load the library's
+skills that apply before its first reply. When Claude Code already lists them as
+`plugin_remoteskill_skills:<skill>`, it loads them from there. Otherwise it calls `list_skills`
+and `read_skill`. While the server is disconnected or not signed in, neither way works until the
+connection is restored.
+
+After an update from a version before 6.0.0, the server's name in Claude Code changes from
+`plugin:remoteskill:remoteskill` to `plugin:remoteskill:skills`. If `/mcp` shows it as needing
+authentication, choose **Authenticate** once more. A permission rule that names a RemoteSkill tool
+by its old name, `mcp__plugin_remoteskill_remoteskill__<tool>`, needs the new one,
+`mcp__plugin_remoteskill_skills__<tool>`.

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "remoteskill": {
+    "skills": {
       "type": "http",
       "url": "http://localhost:3003/mcp"
     }
