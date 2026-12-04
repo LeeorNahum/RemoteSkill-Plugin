@@ -3,7 +3,7 @@ name: "remoteskill"
 description: "Use this user's RemoteSkill skills before your first reply, even a short one. If they are in your skill list, load those that apply. If not, call list_skills, then read_skill for each that applies. Skipping this is an error, since some skills apply to every reply. Call list_skills once per conversation and again after context compaction, never on every turn."
 metadata:
   author: "Leeor Nahum"
-  version: "6.1.2"
+  version: "6.2.0"
 ---
 
 # RemoteSkill
@@ -32,7 +32,8 @@ server provides the catalog independently of the current directory.
 - Pass the matching name or stable ID in the `skill` argument. When a name matches more than one
   skill, pass the intended candidate's `id` there instead of guessing.
 - Read a bundled file only when the loaded skill directs you to it, by passing its skill-relative
-  `path` back to `read_skill`. These identifiers are not local filesystem paths.
+  `path` back to `read_skill`. A `path` ending in `/` lists that folder, and `/` alone lists the
+  skill's top folder. These identifiers are not local filesystem paths.
 - Refresh the catalog after any operation that may change a library entry, and re-read an
   applicable skill after its files change.
 

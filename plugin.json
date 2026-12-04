@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.1.2",
+  "version": "6.2.0",
   "description": "Your RemoteSkill library in this agent, in any project. It loads your skill list at the start of a chat and reads the skills that apply.",
   "author": {
     "name": "Leeor Nahum",
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The bundled skill now uses your skills from the app's own skill list when the app already has them, and otherwise loads your skill list once per conversation instead of on every turn. The server also offers each skill through the MCP skills extension, for apps that load skills that way. add_skills takes an optional idempotency key, so a call retried with the same key within a day adds nothing twice. A skill can hold up to 512 files and 16 MiB. The eight tools keep their names, and each sets readOnlyHint, destructiveHint, idempotentHint, and openWorldHint explicitly."
+        "release_notes": "upload_skills is new: it gives an agent one-time upload links, so it can bring whole skills it holds as files into the library. A skill holds up to 16 MiB, and an upload is up to 17 MiB with the archive's headers. add_skills now adds up to 25 links together in one call, and a library holds up to 100 skills. read_skill without a path returns SKILL.md with the skill's id, name, and source, and a path ending in / lists a folder. list_skills and read_skill no longer return a version. Each of the nine tools sets readOnlyHint, destructiveHint, idempotentHint, and openWorldHint explicitly."
       }
     }
   }
