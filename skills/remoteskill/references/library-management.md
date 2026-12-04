@@ -62,9 +62,11 @@ items that had not landed run. Send a new key for a new batch.
 tool. It answers one upload link per item, and each link takes one whole skill in a single HTTP
 PUT: a `.zip` or `.skill` with `SKILL.md` at its top level, or a lone `SKILL.md`. The PUT's
 answer is that skill's outcome. Give an item `replace_id` to replace the files of that skill by
-its stable `id`, keeping its `id`; leave it out to add a new skill. A link works once and lasts
-an hour. Never hand a link to the user. If you cannot reach the link from where you run, rebuild
-the skill with `create_skill` and `write_skill_file` instead.
+its stable `id`, keeping its `id`. Leave it out, or empty, to add a new skill. A link works once
+and lasts an hour. Never hand a link to the user. If you cannot reach the link from where you run,
+tell the user. A skill whose files are all text, each small enough for one write, can instead be
+built with `create_skill` and `write_skill_file`, one file a call: that is a series of separate
+changes, not one replacement.
 
 ## Links and sharing
 
