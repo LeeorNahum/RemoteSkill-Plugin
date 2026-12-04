@@ -35,8 +35,10 @@ file), which is what reading it costs.
   agent reads when deciding whether to load the skill. `metadata`, if present, gives every key a
   text value, so a version is quoted (`version: "1.0"`), and `compatibility`, if present, is text
   of 1 to 500 characters.
-- A skill holds at most 512 files, `SKILL.md` included, and 16 MiB across them. A write past
-  either limit is refused.
+- A skill holds at most 512 files, `SKILL.md` included, and 16 MiB across them, with `SKILL.md`
+  at most 1,000,000 bytes. Going past any of them is refused with an error naming the limit.
+- A write rides in one request of at most 1 MiB, so a file sent with `write_skill_file` is a
+  little under that. A larger file goes in with `upload_skills`, as part of its whole skill.
 - Editing a skill that carries `shareUrl` changes it at once for everyone who follows it.
 
 ## Importing links
@@ -53,6 +55,16 @@ A call to `add_skills` is not a replay: the same share link sent again adds a se
 call's answer is lost, retry it with the same `idempotency_key` it was first sent with. Each item
 that already landed under that key answers what it answered then and adds nothing twice, and the
 items that had not landed run. Send a new key for a new batch.
+
+## Uploading skills
+
+`upload_skills` brings in whole skills you hold as files, including ones too large for a write
+tool. It answers one upload link per item, and each link takes one whole skill in a single HTTP
+PUT: a `.zip` or `.skill` with `SKILL.md` at its top level, or a lone `SKILL.md`. The PUT's
+answer is that skill's outcome. Give an item `replace_id` to replace the files of that skill by
+its stable `id`, keeping its `id`; leave it out to add a new skill. A link works once and lasts
+an hour. Never hand a link to the user. If you cannot reach the link from where you run, rebuild
+the skill with `create_skill` and `write_skill_file` instead.
 
 ## Links and sharing
 

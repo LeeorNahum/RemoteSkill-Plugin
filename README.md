@@ -17,12 +17,13 @@ whether it shows the bundled skill to subagents.
 
 ## Tools
 
-- `list_skills` loads the catalog and `read_skill` loads one skill or bundled file.
+- `list_skills` loads the catalog and `read_skill` loads one skill, one bundled file, or one
+  folder's listing.
 - `create_skill` creates a hosted skill from its complete `SKILL.md`.
 - `write_skill_file`, `edit_skill_file`, and `delete_skill_file` manage the files of a skill
   with no update source, by stable skill ID.
-- `add_skills` imports repository or share links, and `remove_skills` removes skills by stable
-  ID.
+- `add_skills` imports repository or share links, `upload_skills` hands out one-time upload links
+  for whole skills the agent holds as files, and `remove_skills` removes skills by stable ID.
 
 The server also serves every skill through the MCP skills extension, so a host that supports it
 lists your skills beside its own and loads them the same way. Claude Code does, from version
