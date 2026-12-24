@@ -14,7 +14,8 @@ A skill with neither field has no update source and can be edited by stable `id`
 collapse these fields into an invented wrapper. For a read-only entry, do not attempt a
 RemoteSkill write against it, because the write is refused: tell the user where it updates from
 and that they can edit it themselves at its `url`, where the first change they save asks to
-detach it, or change the repository identified by `sourceUrl` outside RemoteSkill.
+detach it, or change the repository identified by `sourceUrl` outside RemoteSkill. `remove_skills`
+still removes one from the library.
 
 Every entry also carries `tokens` (`skillMd` for SKILL.md alone and `total` for every text
 file), which is what reading it costs.
@@ -39,13 +40,24 @@ file), which is what reading it costs.
   at most 1,000,000 bytes. Going past any of them is refused with an error naming the limit.
 - A write rides in one request of at most 1 MiB, so a file sent with `write_skill_file` is a
   little under that. A larger file goes in with `upload_skills`, as part of its whole skill.
-- Editing a skill that carries `shareUrl` changes it at once for everyone who follows it.
+- Editing a skill that carries `shareUrl` also changes it for everyone who follows it, the next time
+  their agent reads it.
 
 ## Importing links
 
 Pass each link to `add_skills` as its own item. Supported inputs identify one skill directory:
-a GitHub link to its `SKILL.md` or directory, or a RemoteSkill share link. A repository root is
-ambiguous and must not be guessed.
+a GitHub link to its `SKILL.md` or directory, or a RemoteSkill share link.
+
+When the user gives you a repository instead, find the skills in it. A skill is any directory
+holding a `SKILL.md`, at any depth, and its link is
+`https://github.com/{owner}/{repo}/tree/{branch}/{path}`. Tell the user which skills you found,
+unless they already said which they want, and send one link for each. A repository whose only
+`SKILL.md` is at its top is one skill, linked as
+`https://github.com/{owner}/{repo}/blob/{branch}/SKILL.md`.
+
+A link into a private repository works once the GitHub account or organization that owns it is
+connected to the user's RemoteSkill account, in RemoteSkill's settings. An invitation to somebody
+else's private repository is not enough.
 
 Read every per-item result. For share links, the default follows the sharer and `copy` creates a
 detached editable copy. An `updated` outcome means an existing repository-backed skill was
@@ -55,6 +67,24 @@ A call to `add_skills` is not a replay: the same share link sent again adds a se
 call's answer is lost, retry it with the same `idempotency_key` it was first sent with. Each item
 that already landed under that key answers what it answered then and adds nothing twice, and the
 items that had not landed run. Send a new key for a new batch.
+
+## Finding where a skill came from
+
+When the user has only a skill's name, or its files, look for the original on GitHub before
+uploading a copy. A skill added from its repository keeps updating, and an uploaded copy never does.
+
+1. Start from the skill's name and whatever the user told you about it, such as an author or a
+   repository.
+2. Search GitHub's code for that name in files named `SKILL.md`. Repository search alone misses most
+   skills, since one repository often holds many. A search sends its words to GitHub, so put nothing
+   else from the user's files in one unless they agree to it.
+3. Open what you find and compare it, on your side, with what the user has. The same name is not
+   proof: many skills share one. Prefer the author's own repository over a copy in someone else's
+   collection.
+4. Show the user the link, whose repository it is, and any difference from their files. Add it once
+   they agree it is the one.
+
+When nothing matches, say so, and offer to upload the files as they are.
 
 ## Uploading skills
 
@@ -73,7 +103,9 @@ changes, not one replacement.
 Every entry's `url` opens the skill for the user. While the user shares a skill, it also
 carries `shareUrl`, its public but unlisted address, and that is the one to hand anyone else.
 Without `shareUrl` the skill is private. The user turns sharing on and off in RemoteSkill, and
-no tool does it.
+no tool does it. When they ask you to share a skill, give them its `url`, where the Share button is.
+A skill with `sharedBy` has no Share button: it is the other person's to share, unless the user
+detaches it first.
 
 `{shareUrl}.md` lets an agent with no RemoteSkill connection read a shared skill. It answers
 any fetch with the skill's SKILL.md followed by a list of its bundled files, each linked to a
