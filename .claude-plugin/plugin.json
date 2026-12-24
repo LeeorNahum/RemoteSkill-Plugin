@@ -1,7 +1,7 @@
 {
   "name": "remoteskill",
   "displayName": "RemoteSkill",
-  "version": "6.3.0-preview.30d9d2571066",
+  "version": "6.3.0-preview.8b8ffcaa640e",
   "description": "Your own skills in every chat and every project. Load them before the first reply: list_skills shows them all, and read_skill opens each one that applies.",
   "author": {
     "name": "Leeor Nahum",
