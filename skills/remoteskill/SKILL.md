@@ -3,7 +3,7 @@ name: "remoteskill"
 description: "Use the user's RemoteSkill skills before your first reply or action, even a small one. If your skill list has them, load what applies. If not, call list_skills, then read_skill for each that applies. Skipping this is an error, since some skills apply to every reply. The list stays good for the whole conversation, until context compaction drops it or the library changes."
 metadata:
   author: "Leeor Nahum"
-  version: "6.4.0-local.7b7abb9f5000"
+  version: "6.4.0-local.bcc7e454a364"
 ---
 
 # RemoteSkill
