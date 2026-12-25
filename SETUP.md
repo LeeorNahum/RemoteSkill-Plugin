@@ -16,8 +16,8 @@ not force another sign-in. If the host reports that the server needs authenticat
 host's MCP authentication flow. Hosts may expose an authentication action, open a browser flow,
 or ask for a callback URL. Follow the interface the host actually provides.
 
-In Claude Code, open `/mcp`, select `plugin:remoteskill:remoteskill`, and choose
-**Authenticate**. The user completes the browser sign-in. If a remote environment cannot receive
+In Claude Code, open `/mcp`, select `plugin:remoteskill:remoteskill`, and sign in from its
+menu. The user completes the browser sign-in. If a remote environment cannot receive
 the localhost callback, use the completion action offered by the host and provide the full
 callback URL only when it asks for it.
 
@@ -46,7 +46,7 @@ Confirm the connection with a real `list_skills` call in a fresh session. A stan
 If the session call succeeds, a failing standalone probe does not justify another sign-in.
 
 The plugin runs no hooks. The bundled skill's description tells Claude to load the library's
-skills that apply before its first reply. When Claude Code already lists them as
+skills that apply before its first reply or action. When Claude Code already lists them as
 `plugin_remoteskill_remoteskill:<skill>`, it loads them from there. Otherwise it calls
 `list_skills` and `read_skill`. While the server is disconnected or not signed in, neither way
 works until the connection is restored.

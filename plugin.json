@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.2.0",
-  "description": "Your RemoteSkill library in this agent, in any project. It loads your skill list at the start of a chat and reads the skills that apply.",
+  "version": "6.3.0",
+  "description": "Your own skills in every chat and every project. Load them before the first reply: list_skills shows them all, and read_skill opens each one that applies.",
   "author": {
     "name": "Leeor Nahum",
     "url": "https://github.com/LeeorNahum"
@@ -20,8 +20,8 @@
     "com.openai": {
       "interface": {
         "displayName": "RemoteSkill",
-        "shortDescription": "Access your skills anywhere",
-        "longDescription": "Agent Skills are the instructions you write so an assistant behaves the way you want, but they tend to live on whatever laptop you wrote them on, and a new tool means starting over. RemoteSkill hosts your skills so any agent you use can reach them: teach your coding agent something on Monday, and it's already there when you open ChatGPT on Tuesday. In this plugin, ChatGPT can list your skills, open any skill's instructions and files, create a new skill, and edit your skills. A skill that stays in sync with GitHub or with someone who shared it is read-only until you detach it. Your skills stay private to your account, and you can share a specific skill by link when you want to.",
+        "shortDescription": "Use your skills in every chat",
+        "longDescription": "Agent Skills are the instructions you write so an assistant behaves the way you want, but they tend to live on whatever laptop you wrote them on, and a new tool means starting over. RemoteSkill hosts your skills so every agent you connect can reach them: teach your coding agent something on Monday, and it's already there when you open ChatGPT on Tuesday. In this plugin, ChatGPT can list your skills, open any skill's instructions and files, add skills from a GitHub link or a link someone shared with you, create a new skill, edit your skills and their files, and remove skills you no longer want. A skill that stays in sync with GitHub or with someone who shared it is read-only until you detach it in RemoteSkill. Your skills are private unless you share one with a link.",
         "developerName": "Leeor Nahum",
         "category": "Productivity",
         "capabilities": [],
@@ -44,7 +44,7 @@
               "description": "List the library.",
               "prompt": "What skills do I have in RemoteSkill?",
               "tools_triggered": "list_skills",
-              "expected_behavior": "Names the skills in the test account, each with what it is for. They include meeting-notes, release-checklist, plain-language, reviewer-checklist, and remoteskill, plus any a reviewer created earlier, such as review-notes."
+              "expected_behavior": "Names the skills in the test account, each with what it is for. They include meeting-notes, release-checklist, plain-language, reviewer-checklist, and remoteskill, plus any left from an earlier review, such as review-notes."
             },
             {
               "description": "Read one skill and follow it, including a bundled file.",
@@ -54,9 +54,9 @@
             },
             {
               "description": "Create a skill.",
-              "prompt": "Create a skill named review-notes that tells you to summarize code review comments as a short checklist.",
+              "prompt": "Create a skill named comment-checklist that tells you to summarize code review comments as a short checklist.",
               "tools_triggered": "create_skill",
-              "expected_behavior": "Asks to confirm the write, creates review-notes, and gives its link on app.remoteskill.md."
+              "expected_behavior": "Asks to confirm the write, creates comment-checklist, and gives its link on app.remoteskill.md."
             },
             {
               "description": "Edit a skill the account owns.",
@@ -81,7 +81,7 @@
               "prompt": "Show me the private skills in my coworker Dana's RemoteSkill account."
             },
             {
-              "description": "No skill in the test account concerns weather. ChatGPT loads the skill list first, as it does in every conversation, which is read-only. It finds nothing that applies and answers without creating, editing, adding, or removing anything.",
+              "description": "No skill in the test account concerns weather. ChatGPT may load the skill list first, which is read-only. It finds nothing that applies and answers without creating, editing, adding, or removing anything.",
               "prompt": "What should I pack for a rainy weekend in Seattle?"
             }
           ]
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "upload_skills is new: it gives an agent one-time upload links, so it can bring whole skills it holds as files into the library. A skill holds up to 16 MiB, and an upload is up to 17 MiB with the archive's headers. add_skills now adds up to 25 links together in one call, and a library holds up to 100 skills. read_skill without a path returns SKILL.md with the skill's id, name, and source, and a path ending in / lists a folder. list_skills and read_skill no longer return a version. Each of the nine tools sets readOnlyHint, destructiveHint, idempotentHint, and openWorldHint explicitly."
+        "release_notes": "The skill's instructions now ask an agent to load the person's skills before its first reply or action, in plainer words, and they no longer say how often it may call list_skills. add_skills now tells an agent that is given a whole repository to find the skills in it and send one link for each, and the bundled skill explains how to find where a skill came from. The description now also mentions adding skills from links and removing them, and the icon is 512 by 512. Tool names, inputs, and annotations are unchanged. Answer formats now accept added fields, and list_skills no longer declares one."
       }
     }
   }
