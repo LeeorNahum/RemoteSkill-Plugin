@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.3.0",
+  "version": "6.4.0",
   "description": "Your own skills in every chat and every project. Load them before the first reply: list_skills shows them all, and read_skill opens each one that applies.",
   "author": {
     "name": "Leeor Nahum",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "RemoteSkill",
         "shortDescription": "Use your skills in every chat",
-        "longDescription": "Agent Skills are the instructions you write so an assistant behaves the way you want, but they tend to live on whatever laptop you wrote them on, and a new tool means starting over. RemoteSkill hosts your skills so every agent you connect can reach them: teach your coding agent something on Monday, and it's already there when you open ChatGPT on Tuesday. In this plugin, ChatGPT can list your skills, open any skill's instructions and files, add skills from a GitHub link or a link someone shared with you, create a new skill, edit your skills and their files, and remove skills you no longer want. A skill that stays in sync with GitHub or with someone who shared it is read-only until you detach it in RemoteSkill. Your skills are private unless you share one with a link.",
+        "longDescription": "All your skills go with you. Connect ChatGPT to RemoteSkill, and it can use the same skills as every other AI you've connected.\n\nGive ChatGPT a GitHub link or a RemoteSkill link to add a skill. Skills from GitHub, and shared skills you follow, update by themselves. You can also ask ChatGPT to make a skill, change one that's yours, or remove one. To change a skill that updates by itself, detach it in RemoteSkill first, which stops its updates.\n\nYour library is private. If you share a skill, anyone with its link can read it.",
         "developerName": "Leeor Nahum",
         "category": "Productivity",
         "capabilities": [],
@@ -30,9 +30,9 @@
         "privacyPolicyURL": "https://remoteskill.md/privacy",
         "termsOfServiceURL": "https://remoteskill.md/terms",
         "defaultPrompt": [
-          "List my skills and tell me which one fits what I am about to do",
-          "Open my writing style skill and follow it for this draft",
-          "Fix the typo in my code review skill and save it"
+          "What skills do I have in RemoteSkill?",
+          "Help me add a skill from a link",
+          "Where do my RemoteSkill skills get their updates?"
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The skill's instructions now ask an agent to load the person's skills before its first reply or action, in plainer words, and they no longer say how often it may call list_skills. add_skills now tells an agent that is given a whole repository to find the skills in it and send one link for each, and the bundled skill explains how to find where a skill came from. The description now also mentions adding skills from links and removing them, and the icon is 512 by 512. Tool names, inputs, and annotations are unchanged. Answer formats now accept added fields, and list_skills no longer declares one."
+        "release_notes": "The bundled skill's instructions ask an agent to load the person's skills before its first reply or action, in plainer words. The listing's description and example prompts are new and say what a person can do with the plugin. add_skills tells an agent that is given a whole repository to find the skills in it and send one link for each, and the bundled skill explains how to find where a skill came from. The icon is 512 by 512. Tool names, inputs, and annotations are unchanged. Answer formats now accept added fields, and list_skills no longer declares one."
       }
     }
   }

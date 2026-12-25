@@ -82,8 +82,8 @@ click Add, and sign in to RemoteSkill.
 In ChatGPT, open [RemoteSkill in its plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6acd2a0128d88191af000bda43c26be9)
 and click Connect, or Install plugin if that is what it shows. Then sign in to RemoteSkill.
 
-Cursor could not connect when it was last tried, in version 3.17.19. Its MCP client spoke revisions
-up to `2025-11-25`, and the server accepts only `2026-07-28`.
+For Grok Build, which was called Cursor, press Add to Grok Build on
+[RemoteSkill's Connect page](https://app.remoteskill.md/connect?app=grok-build).
 
 An app that supports OAuth, Streamable HTTP, and MCP revision `2026-07-28` can connect to
 `https://mcp.remoteskill.md/mcp` without this plugin.
