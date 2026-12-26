@@ -92,8 +92,8 @@ When nothing matches, say so, and offer to upload the files as they are.
 tool. It answers one upload link per item, and each link takes one whole skill in a single HTTP
 PUT: a `.zip` or `.skill` with `SKILL.md` at its top level, or a lone `SKILL.md`. The PUT's
 answer is that skill's outcome. Give an item `replace_id` to replace the files of that skill by
-its stable `id`, keeping its `id`. Leave it out, or empty, to add a new skill. A link works once
-and lasts an hour. Never hand a link to the user. If you cannot reach the link from where you run,
+its stable `id`, keeping its `id`. Leave it out, or empty, to add a new skill. Each link brings one
+skill, and if a file is refused, send the corrected one to the same link. A link lasts an hour. Never hand a link to the user. If you cannot reach the link from where you run,
 tell the user. A skill whose files are all text, each small enough for one write, can instead be
 built with `create_skill` and `write_skill_file`, one file a call: that is a series of separate
 changes, not one replacement.
