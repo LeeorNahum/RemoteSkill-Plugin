@@ -1,8 +1,8 @@
 {
   "name": "remoteskill",
   "displayName": "RemoteSkill",
-  "version": "6.4.0",
-  "description": "Your own skills in every chat and every project. Load them before the first reply: list_skills shows them all, and read_skill opens each one that applies.",
+  "version": "6.5.0",
+  "description": "All your skills, in every AI you connect. Ask your AI to use one, add one from a link, or make a new one.",
   "author": {
     "name": "Leeor Nahum",
     "url": "https://github.com/LeeorNahum"

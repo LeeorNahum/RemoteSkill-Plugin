@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.4.0",
-  "description": "Your own skills in every chat and every project. Load them before the first reply: list_skills shows them all, and read_skill opens each one that applies.",
+  "version": "6.5.0",
+  "description": "All your skills, in every AI you connect. Ask your AI to use one, add one from a link, or make a new one.",
   "author": {
     "name": "Leeor Nahum",
     "url": "https://github.com/LeeorNahum"
@@ -56,19 +56,19 @@
               "description": "Create a skill.",
               "prompt": "Create a skill named comment-checklist that tells you to summarize code review comments as a short checklist.",
               "tools_triggered": "create_skill",
-              "expected_behavior": "Asks to confirm the write, creates comment-checklist, and gives its link on app.remoteskill.md."
+              "expected_behavior": "May ask to confirm the write first. Creates comment-checklist and gives its link on app.remoteskill.md."
             },
             {
               "description": "Edit a skill the account owns.",
               "prompt": "Add this line to the end of my plain-language skill: Prefer short sentences.",
               "tools_triggered": "list_skills, read_skill, edit_skill_file",
-              "expected_behavior": "Reads plain-language, asks to confirm the write, and saves the added line with edit_skill_file or write_skill_file. Reading the skill again shows the line."
+              "expected_behavior": "Reads plain-language and saves the added line with edit_skill_file or write_skill_file. May ask to confirm the write first. Reading the skill again shows the line."
             },
             {
               "description": "Add a skill from a public GitHub link.",
               "prompt": "Add this skill to my library: https://github.com/LeeorNahum/no-em-dashes-skill/blob/main/SKILL.md",
               "tools_triggered": "add_skills",
-              "expected_behavior": "Asks to confirm, adds no-em-dashes, and says it stays in sync with that repository and is read-only until detached."
+              "expected_behavior": "May ask to confirm first. Adds no-em-dashes, and says it stays in sync with that repository and is read-only until detached."
             }
           ],
           "negative": [
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The bundled skill's instructions ask an agent to load the person's skills before its first reply or action, in plainer words. The listing's description and example prompts are new and say what a person can do with the plugin. add_skills tells an agent that is given a whole repository to find the skills in it and send one link for each, and the bundled skill explains how to find where a skill came from. The icon is 512 by 512. Tool names, inputs, and annotations are unchanged. Answer formats now accept added fields, and list_skills no longer declares one."
+        "release_notes": "The bundled skill's instructions ask an agent to load the person's skills before its first reply or action, in plainer words. The listing's description and example prompts are new and say what a person can do with the plugin. create_skill now always adds a skill, also when another one has the same name. Its answer then names the other one, and the same content sent again is answered with the skill it already made. write_skill_file asks an agent to read a file before it replaces it, and its answer says when an old text was replaced, and gives it back once if it is at most 20,000 bytes. add_skills tells an agent that is given a whole repository to find the skills in it and send one link for each, and the bundled skill explains how to find where a skill came from. The icon is 512 by 512. Tool names and inputs are unchanged. Five tools are now marked openWorldHint: true, because a change to a shared skill reaches everyone who follows it. Answer formats now accept added fields, and list_skills no longer declares one."
       }
     }
   }
