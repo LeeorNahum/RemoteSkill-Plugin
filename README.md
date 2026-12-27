@@ -41,8 +41,8 @@ These operations describe the current public tool surface. Agents should use the
 live tool list as the authority rather than relying on a fixed count. Skills carrying
 `sourceUrl` or `sharedBy` update from that source and are read-only until you detach them in
 RemoteSkill, which keeps the files, stops the updates, and makes them editable. No tool here
-detaches one. You do it from the skill's menu, by saving a change to it, or by replacing its files,
-and each asks first. An API key can too, through
+detaches one. You do it from the skill's menu or by saving a change to it, and both ask first. An API
+key can too, through
 `POST http://localhost:3002/v1/skills/{skill}/detach`. Skills with neither field can be edited.
 
 ## Connection
@@ -52,8 +52,7 @@ If the tools are already available, no separate sign-in step is needed. See [SET
 for the Claude Code path and portable troubleshooting guidance.
 
 The server uses Streamable HTTP and currently accepts only MCP revision `2026-07-28`. If it
-returns `UnsupportedProtocolVersionError` (`-32022`), enable or update the client's protocol
-support as described in [SETUP.md](SETUP.md). Installing this package
+returns `UnsupportedProtocolVersionError` (`-32022`), update the client. Installing this package
 does not guarantee protocol compatibility, and reinstalling it cannot add support to the client.
 
 ## Install
@@ -65,15 +64,7 @@ claude plugin install remoteskill --marketplace LeeorNahum/RemoteSkill-Plugin#de
 # Claude Code before that, in a terminal
 claude plugin marketplace add LeeorNahum/RemoteSkill-Plugin#dev
 claude plugin install remoteskill@remoteskill
-
-# Codex
-codex plugin marketplace add LeeorNahum/RemoteSkill-Plugin --ref dev
-codex plugin add remoteskill@remoteskill
-codex features enable mcp_2026_07_28
 ```
-
-Codex reaches the server only with its `mcp_2026_07_28` feature on. Run `codex features list` to
-see its state. The feature may be marked under development.
 
 In Claude on the web or the desktop app, open Plugins, click Add, choose Add marketplace, and then
 Add from a repository. Enter `LeeorNahum/RemoteSkill-Plugin` and click Sync. Then select RemoteSkill,
@@ -81,6 +72,13 @@ click Add, and sign in to RemoteSkill.
 
 In ChatGPT, open [RemoteSkill in its plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6acd2a0128d88191af000bda43c26be9)
 and click Connect, or Install plugin if that is what it shows. Then sign in to RemoteSkill.
+
+Codex gets RemoteSkill through your ChatGPT account, so change nothing in Codex. Follow the ChatGPT
+steps above, with the ChatGPT account that Codex is signed in to. Then start a new Codex session and
+ask "What skills do I have in RemoteSkill?" Codex often doesn't load your skills by itself. Ask for
+them when you want them, such as "Use my RemoteSkill skills for this". This doesn't work in Codex's
+editor extension, or when Codex is signed in with an API key. RemoteSkill can't connect there without
+an experimental Codex setting.
 
 For Grok Build, which was called Cursor, press Add to Grok Build on
 [RemoteSkill's Connect page](http://localhost:3001/connect?app=grok-build).
@@ -90,17 +88,17 @@ An app that supports OAuth, Streamable HTTP, and MCP revision `2026-07-28` can c
 
 ## Update
 
-First refresh the marketplace metadata, then refresh the installed package:
+In Claude Code, first refresh the marketplace metadata, then refresh the installed package:
 
 ```bash
-# Codex
-codex plugin marketplace upgrade remoteskill
-codex plugin add remoteskill@remoteskill
-
-# Claude Code
 claude plugin marketplace update remoteskill
 claude plugin update remoteskill@remoteskill
 ```
+
+In Claude on the web or the desktop app, open Plugins, click Add, then Manage marketplaces, and choose
+Check for updates in the menu beside `remoteskill`. **Sync automatically** in the same menu may miss a
+new version ([known issue](https://github.com/anthropics/claude-code/issues/93825)). Your skills
+themselves are always current, since they come from RemoteSkill and not from the plugin.
 
 Start a new session after the package update so the host can rediscover its manifests, tools, and
 skills. After a change to your RemoteSkill library, the server tells hosts to keep what they read for

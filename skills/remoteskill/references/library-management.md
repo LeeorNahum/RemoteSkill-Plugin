@@ -23,7 +23,11 @@ file), which is what reading it costs.
 ## Creating and editing
 
 - `create_skill` accepts the complete new `SKILL.md`. Its frontmatter supplies the name and
-  description. A name collision lists every holder with its `id`. Do not retry by guessing.
+  description. It always adds. If the answer has `duplicateOf`, the user now has two skills of
+  that name, and `duplicateOf` is the other one's `id`. Tell them, with the new one's `url`.
+  Leave both as they are. Only after the user has said that they meant the old one, make the
+  change there, and then remove the new one. Two skills with one name are no reason to remove
+  either. With `alreadyThere`, that very skill existed and nothing new was made.
 - `write_skill_file` replaces a complete text file or creates it when absent.
 - `edit_skill_file` replaces one exact fragment that must occur exactly once. Read the current
   file first and include enough surrounding text to make the match unique.
