@@ -3,7 +3,7 @@ name: "remoteskill"
 description: "Use the user's RemoteSkill skills before your first reply or action, even a small one. If your skill list has them, load what applies. If not, call list_skills, then read_skill for each that applies. Skipping this is an error, since some skills apply to every reply. The list stays good for the whole conversation, until context compaction drops it or the library changes."
 metadata:
   author: "Leeor Nahum"
-  version: "6.5.0"
+  version: "6.6.0"
 ---
 
 # RemoteSkill
@@ -16,7 +16,8 @@ server provides the catalog independently of the current directory.
 - Some hosts load the library's skills natively and list each one in your skill list, under the
   server's prefix, such as `remoteskill:<skill>` or `plugin_remoteskill_remoteskill:<skill>`. When
   they are there, they are the catalog: load each one that applies the way you load any skill, and
-  leave `list_skills` alone. This skill, `remoteskill:remoteskill`, is not one of them.
+  call `list_skills` as well only when the server says that some skills can't be shown there. This
+  skill, `remoteskill:remoteskill`, is not one of them.
 - Otherwise call `list_skills` before the first answer or action in a session, handing work to a
   subagent included. The catalog stays good for the whole conversation. After context compaction,
   treat it as absent unless the compacted context clearly preserves it.

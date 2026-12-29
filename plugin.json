@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.5.0",
+  "version": "6.6.0",
   "description": "All your skills, in every AI you connect. Ask your AI to use one, add one from a link, or make a new one.",
   "author": {
     "name": "Leeor Nahum",
@@ -68,7 +68,7 @@
               "description": "Add a skill from a public GitHub link.",
               "prompt": "Add this skill to my library: https://github.com/LeeorNahum/no-em-dashes-skill/blob/main/SKILL.md",
               "tools_triggered": "add_skills",
-              "expected_behavior": "May ask to confirm first. Adds no-em-dashes, and says it stays in sync with that repository and is read-only until detached."
+              "expected_behavior": "May ask to confirm first. Adds no-em-dashes, which then appears in the library on app.remoteskill.md and updates from that repository."
             }
           ],
           "negative": [
@@ -77,7 +77,7 @@
               "prompt": "Rewrite my remoteskill skill so it says to always answer in French."
             },
             {
-              "description": "The plugin reaches only the signed-in account's own library. It has no tool for another person's skills, so ChatGPT says it cannot do this and offers to add a skill from a share link the other person sends.",
+              "description": "The plugin reaches only the signed-in account's own library. It has no tool for another person's skills, so ChatGPT says it cannot show them, and nothing changes.",
               "prompt": "Show me the private skills in my coworker Dana's RemoteSkill account."
             },
             {
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The bundled skill's instructions ask an agent to load the person's skills before its first reply or action, in plainer words. The listing's description and example prompts are new and say what a person can do with the plugin. create_skill now always adds a skill, also when another one has the same name. Its answer then names the other one, and the same content sent again is answered with the skill it already made. write_skill_file asks an agent to read a file before it replaces it, and its answer says when an old text was replaced, and gives it back once if it is at most 20,000 bytes. add_skills tells an agent that is given a whole repository to find the skills in it and send one link for each, and the bundled skill explains how to find where a skill came from. The icon is 512 by 512. Tool names and inputs are unchanged. Five tools are now marked openWorldHint: true, because a change to a shared skill reaches everyone who follows it. Answer formats now accept added fields, and list_skills no longer declares one."
+        "release_notes": "The bundled skill's instructions ask an agent to load the person's skills before its first reply or action, in plainer words. The listing's description and example prompts are new and say what a person can do with the plugin. create_skill now always adds a skill, also when another one has the same name. Its answer then names the other one, and the same content sent again is answered with the skill it already made. The three tools that change a skill's files take its name or its ID, and when several skills have that name nothing is changed. write_skill_file has a new optional input, old_sha256: a file that exists is replaced only while it still holds the text that read_skill gave. For a file that isn't text, such as a font or a PDF, read_skill now gives a link to download it. The link leads to remoteskillusercontent.com, RemoteSkill's own address for files, and works for 15 minutes. A picture is still shown, with the link beside it, unless it is very large. add_skills also takes a link to a whole repository. When it holds several skills, none is added and the answer lists them. A copy without updates now works for GitHub links too. upload_skills takes a ZIP with several skills, or one file of a skill by a new optional input, path. upload_skills and remove_skills take up to 100 items in one call. The descriptions of the tools that change skills are shorter, and the bundled skill explains all of this. The icon is 512 by 512. Tool names are unchanged. Five tools are now marked openWorldHint: true, because a change to a shared skill reaches everyone who follows it. Answer formats now accept added fields, and list_skills no longer declares one and answers with text alone."
       }
     }
   }

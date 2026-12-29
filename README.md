@@ -22,20 +22,23 @@ until you mention them.
   folder's listing.
 - `create_skill` creates a hosted skill from its complete `SKILL.md`.
 - `write_skill_file`, `edit_skill_file`, and `delete_skill_file` manage the files of a skill
-  with no update source, by stable skill ID.
+  with no update source, by the skill's name or ID. Where a file exists already, a whole write also
+  needs its hash from `read_skill`, so that no agent writes over text it hasn't read.
 - `add_skills` imports repository or share links, `upload_skills` hands out one-time upload links
-  for whole skills the agent holds as files, and `remove_skills` removes skills by stable ID.
+  for skills or single files the agent holds, and `remove_skills` removes skills by stable ID.
 
-Given a whole repository, an agent finds the skills in it and passes `add_skills` one link for each
-skill you want. A private repository works once the GitHub account or organization that owns it is
-connected to your RemoteSkill account.
+Given a whole repository, `add_skills` adds the skill in it. When it holds several, it lists them,
+and you say which you want. A private repository works once the GitHub account or organization that
+owns it is connected to your RemoteSkill account.
 
 The server also serves your skills through the MCP skills extension, so a host that supports it
 lists them beside its own and loads them the same way. Claude Code does, from version 2.1.331, in
-sessions that [support MCP skills](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported),
-and names them `plugin_remoteskill_remoteskill:<skill>`. The bundled skill then tells the agent to
-use those and skip `list_skills`. Every skill is also a resource, which a host can show as a file to attach, and
-a prompt, which a host can show as a slash command, for a person to pick by hand.
+sessions that [support MCP
+skills](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported), and names them
+`plugin_remoteskill_remoteskill:<skill>`. The bundled skill then tells the agent to use those, and
+to call `list_skills` as well only when the server says that some can't be shown. Every skill is
+also a resource, which a host can show as a file to attach, and a prompt, which a host can show as a
+slash command, for a person to pick by hand.
 
 These operations describe the current public tool surface. Agents should use the MCP server's
 live tool list as the authority rather than relying on a fixed count. Skills carrying
