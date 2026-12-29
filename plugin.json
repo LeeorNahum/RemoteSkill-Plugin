@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.5.0-preview.c05d4fbff47a",
+  "version": "6.5.0-preview.430845562aef",
   "description": "All your skills, in every AI you connect. Ask your AI to use one, add one from a link, or make a new one.",
   "author": {
     "name": "Leeor Nahum",
