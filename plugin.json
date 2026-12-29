@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remoteskill",
-  "version": "6.6.0",
+  "version": "6.6.1",
   "description": "All your skills, in every AI you connect. Ask your AI to use one, add one from a link, or make a new one.",
   "author": {
     "name": "Leeor Nahum",
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The bundled skill's instructions ask an agent to load the person's skills before its first reply or action, in plainer words. The listing's description and example prompts are new and say what a person can do with the plugin. create_skill now always adds a skill, also when another one has the same name. Its answer then names the other one, and the same content sent again is answered with the skill it already made. The three tools that change a skill's files take its name or its ID, and when several skills have that name nothing is changed. write_skill_file has a new optional input, old_sha256: a file that exists is replaced only while it still holds the text that read_skill gave. For a file that isn't text, such as a font or a PDF, read_skill now gives a link to download it. The link leads to remoteskillusercontent.com, RemoteSkill's own address for files, and works for 15 minutes. A picture is still shown, with the link beside it, unless it is very large. add_skills also takes a link to a whole repository. When it holds several skills, none is added and the answer lists them. A copy without updates now works for GitHub links too. upload_skills takes a ZIP with several skills, or one file of a skill by a new optional input, path. upload_skills and remove_skills take up to 100 items in one call. The descriptions of the tools that change skills are shorter, and the bundled skill explains all of this. The icon is 512 by 512. Tool names are unchanged. Five tools are now marked openWorldHint: true, because a change to a shared skill reaches everyone who follows it. Answer formats now accept added fields, and list_skills no longer declares one and answers with text alone."
+        "release_notes": "The directions for private GitHub repositories are corrected in add_skills and in the bundled skill's guide: they need the user's own GitHub account connected to RemoteSkill, and RemoteSkill's GitHub App installed on the account that owns the repository, with access to it. upload_skills gives the address to send a file to as uploadUrl instead of url, and add_skills no longer returns mechanism. The tools' names, inputs, and annotations are unchanged."
       }
     }
   }

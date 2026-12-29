@@ -60,9 +60,9 @@ A link that holds one skill adds it. One that holds several adds none, and the a
 to 25 in one call. If it isn't clear which, ask. In a repository, a skill's file has to be called
 exactly `SKILL.md`.
 
-A link into a private repository works once the GitHub account or organization that owns it is
-connected to the user's RemoteSkill account, in RemoteSkill's settings. An invitation to somebody
-else's private repository is not enough.
+A link into a private repository needs two things: the user's GitHub account connected, in
+RemoteSkill's settings, and RemoteSkill's GitHub App installed on the account that owns it, with access
+to that repository. The user needn't own it, only be able to open it on GitHub.
 
 Read every per-item result. By default a skill keeps updating from its repository or from the person
 who shared it. With `mode` set to `copy`, the user gets a copy that is theirs to edit and never

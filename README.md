@@ -28,8 +28,8 @@ until you mention them.
   for skills or single files the agent holds, and `remove_skills` removes skills by stable ID.
 
 Given a whole repository, `add_skills` adds the skill in it. When it holds several, it lists them,
-and you say which you want. A private repository works once the GitHub account or organization that
-owns it is connected to your RemoteSkill account.
+and you say which you want. A private repository works once you connect GitHub and RemoteSkill's
+GitHub App is installed on the account that owns it, with access to that repository.
 
 The server also serves your skills through the MCP skills extension, so a host that supports it
 lists them beside its own and loads them the same way. Claude Code does, from version 2.1.331, in
